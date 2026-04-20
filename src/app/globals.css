@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
+/* ── Light Mode (Primary) ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f7ebdd;
+  --bg-elev: #fdf5ea;
+  --bg-subtle: #ecdcc8;
+  --fg: #171717;
+  --fg-muted: #6b5a4a;
+  --border: #e0cdb4;
+  --border-strong: #c8b096;
+  --accent: #e91e8c;
+  --accent-hover: #c91776;
+  --accent-fg: #ffffff;
+  --accent-2: #7c3aed;
+  --accent-2-hover: #6d28d9;
+  --learn: #7c3aed;
+  --learn-soft: rgba(124, 58, 237, 0.14);
+  --diff-basic: #7c3aed;
+  --diff-intermediate: #e91e8c;
+  --diff-advanced: #9a1668;
+  --focus-ring: color-mix(in oklab, var(--accent) 45%, transparent);
+
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 18px;
+  --fs-lg: 22px;
+  --fs-xl: 28px;
+  --fs-2xl: 40px;
+  --fs-3xl: 64px;
+  --fs-4xl: 96px;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.55;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 600ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --max-w: 64rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Dark Mode ── */
+.dark, [data-theme="dark"] {
+  --bg: #1a0f26;
+  --bg-elev: #241833;
+  --bg-subtle: #2e1f42;
+  --fg: #ededed;
+  --fg-muted: #a09aa8;
+  --border: #3d2a52;
+  --border-strong: #503768;
+  --accent: #ff2d9b;
+  --accent-hover: #ff4fab;
+  --accent-fg: #1a0f26;
+  --accent-2: #a78bfa;
+  --accent-2-hover: #8b5cf6;
+  --learn: #a78bfa;
+  --learn-soft: rgba(167, 139, 250, 0.14);
+  --diff-basic: #a78bfa;
+  --diff-intermediate: #ff2d9b;
+  --diff-advanced: #ff7fc4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── Base ── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--leading-body);
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+/* ── Scroll Fade-in ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
 }

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DJ Recall — Design System</title>
+<link rel="stylesheet" href="shared/tokens.css?v=1776702830669" />
+<link rel="stylesheet" href="shared/components.css?v=1776702830669" />
+<style>
+  .ds-hero {
+    padding: 72px 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ds-hero-inner { max-width: var(--max-w); margin: 0 auto; }
+  .ds-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 112px);
+    letter-spacing: 0.04em;
+    line-height: 0.92;
+    margin: 8px 0 16px;
+  }
+  .ds-hero p { color: var(--fg-muted); max-width: 60ch; margin: 0; font-size: 16px; }
+
+  /* Swatches */
+  .swatch .swatch-chip.c-bg       { background: var(--bg); border-bottom: 1px solid var(--border); }
+  .swatch .swatch-chip.c-bg-elev  { background: var(--bg-elev); border-bottom: 1px solid var(--border); }
+  .swatch .swatch-chip.c-fg       { background: var(--fg); }
+  .swatch .swatch-chip.c-fg-muted { background: var(--fg-muted); }
+  .swatch .swatch-chip.c-border   { background: var(--border); }
+  .swatch .swatch-chip.c-accent   { background: var(--accent); }
+  .swatch .swatch-chip.c-learn    { background: var(--learn); }
+  .swatch .swatch-chip.c-basic    { background: var(--diff-basic); }
+  .swatch .swatch-chip.c-inter    { background: var(--diff-intermediate); }
+  .swatch .swatch-chip.c-adv      { background: var(--diff-advanced); }
+
+  .pair-grid {
+    display: grid; gap: 20px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 780px) { .pair-grid { grid-template-columns: 1fr 1fr; } }
+
+  .mode-frame {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .mode-frame .mode-head {
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between;
+  }
+  .mode-frame .mode-body { padding: 20px; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .mode-frame.light-mode .mode-body { background: #fafafa; color: #171717; }
+  .mode-frame.dark-mode  .mode-body { background: #0a0a0a; color: #ededed; }
+
+  .mode-frame .msw { border-radius: 8px; overflow: hidden; }
+  .mode-frame .msw .chip { height: 56px; }
+  .mode-frame .msw .label {
+    padding: 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex; justify-content: space-between;
+  }
+  .light-mode .msw { border: 1px solid #e5e5e5; }
+  .dark-mode .msw  { border: 1px solid #262626; }
+  .light-mode .msw .label { color: #6b6b6b; }
+  .dark-mode .msw .label  { color: #9a9a9a; }
+
+  .type-display-giant {
+    font-family: var(--font-display);
+    font-size: clamp(96px, 18vw, 220px);
+    letter-spacing: 0.02em;
+    line-height: 0.85;
+    margin: 0;
+  }
+
+  .token-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .token-table th, .token-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .token-table th {
+    font-family: var(--font-display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    font-weight: 400;
+    font-size: 11px;
+  }
+  .token-table td.val { color: var(--fg-muted); }
+  .token-table .preview { width: 80px; }
+  .preview-box { width: 48px; height: 24px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 4px; }
+
+  .space-preview { display: flex; align-items: center; gap: 12px; }
+  .space-preview .bar { background: var(--accent); height: 16px; }
+
+  .anatomy {
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    position: relative;
+    background: var(--bg-elev);
+  }
+  .anatomy-label {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--learn);
+    background: var(--bg);
+    padding: 2px 6px;
+    border: 1px solid var(--learn);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">DJ RECALL<span class="brand-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="design-system.html" style="color: var(--fg)">System</a>
+      <a href="mockup.html">Mockup</a>
+      <a href="components.html">Components</a>
+      <a href="responsive.html">Responsive</a>
+    </nav>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span data-theme-icon>☀</span>
+    </button>
+  </div>
+</header>
+
+<section class="ds-hero fade-in">
+  <div class="ds-hero-inner">
+    <p class="section-eyebrow">01 · System Documentation</p>
+    <h1>DESIGN<br />SYSTEM</h1>
+    <p>Tokens, type, components. Built to live beside the portfolio site — identical typographic voice and spatial rhythm, with a small, deliberate additions for learning-state chrome.</p>
+  </div>
+</section>
+
+<!-- ============ FOUNDATIONS ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">Section 01</p>
+  <h2 class="section-title">Foundations</h2>
+
+  <div class="stack-lg" style="margin-top: 32px;">
+    <div>
+      <h3 class="display" style="font-size: 22px; margin: 0 0 4px;">Design principles</h3>
+      <p style="color: var(--fg-muted); margin: 0 0 16px; max-width: 70ch;">This is a learning tool, not a promo site. Reference over tutorial. Scannable over prescriptive. Light stage, purple leading the accents — easy on the eyes for long practice sessions.</p>
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card" style="gap: 8px;">
+          <div class="card-index">P · 01</div>
+          <div class="card-title" style="font-size: 24px;">Tonal over shadowed</div>
+          <p class="card-desc">Elevation comes from tonal shifts and borders. No card-in-card nesting, no drop shadows.</p>
+        </div>
+        <div class="card" style="gap: 8px;">
+          <div class="card-index">P · 02</div>
+          <div class="card-title" style="font-size: 24px;">Display does the shouting</div>
+          <p class="card-desc">Bebas Neue in ALLCAPS handles all hierarchy. Body copy stays quiet and functional.</p>
+        </div>
+        <div class="card" style="gap: 8px;">
+          <div class="card-index">P · 03</div>
+          <div class="card-title" style="font-size: 24px;">Two accents, one system</div>
+          <p class="card-desc">Purple leads as the primary accent. Magenta for secondary emphasis. Cyan reserved for learning chrome.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLOR ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">Section 02</p>
+  <h2 class="section-title">Color</h2>
+  <p style="color: var(--fg-muted); max-width: 68ch; margin: 0 0 24px;">Light is primary. Dark is an optional parity mode. Purple is the main brand accent, magenta a secondary emphasis, cyan reserved for learning chrome.</p>
+
+  <h3 class="display" style="font-size: 18px; margin: 32px 0 14px;">Accents</h3>
+  <div class="grid-4">
+    <div class="swatch"><div class="swatch-chip" style="background:#7c3aed"></div><div class="swatch-meta"><span class="name">Accent</span><span class="val">#7C3AED</span></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#e91e8c"></div><div class="swatch-meta"><span class="name">Magenta</span><span class="val">#E91E8C</span></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#12b5cf"></div><div class="swatch-meta"><span class="name">Learn</span><span class="val">#12B5CF</span></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#171717"></div><div class="swatch-meta"><span class="name">FG</span><span class="val">#171717</span></div></div>
+  </div>
+
+  <h3 class="display" style="font-size: 18px; margin: 40px 0 14px;">Mode parity</h3>
+  <div class="pair-grid">
+    <div class="mode-frame light-mode">
+      <div class="mode-head"><span>Light · default</span><span>Primary</span></div>
+      <div class="mode-body">
+        <div class="msw"><div class="chip" style="background:#fafafa"></div><div class="label"><span>BG</span><span>#FAFAFA</span></div></div>
+        <div class="msw"><div class="chip" style="background:#ffffff; border:1px solid #e8e4ef;"></div><div class="label"><span>ELEV</span><span>#FFFFFF</span></div></div>
+        <div class="msw"><div class="chip" style="background:#171717"></div><div class="label"><span>FG</span><span>#171717</span></div></div>
+        <div class="msw"><div class="chip" style="background:#6b6b6b"></div><div class="label"><span>MUTED</span><span>#6B6B6B</span></div></div>
+        <div class="msw"><div class="chip" style="background:#e8e4ef"></div><div class="label"><span>BORDER</span><span>#E8E4EF</span></div></div>
+        <div class="msw"><div class="chip" style="background:#7c3aed"></div><div class="label"><span>ACCENT</span><span>#7C3AED</span></div></div>
+        <div class="msw"><div class="chip" style="background:#e91e8c"></div><div class="label"><span>MAGENTA</span><span>#E91E8C</span></div></div>
+        <div class="msw"><div class="chip" style="background:#12b5cf"></div><div class="label"><span>LEARN</span><span>#12B5CF</span></div></div>
+      </div>
+    </div>
+
+    <div class="mode-frame dark-mode">
+      <div class="mode-head"><span>Dark · parity</span><span>Optional</span></div>
+      <div class="mode-body">
+        <div class="msw"><div class="chip" style="background:#0f0b14"></div><div class="label"><span>BG</span><span>#0F0B14</span></div></div>
+        <div class="msw"><div class="chip" style="background:#1a1420"></div><div class="label"><span>ELEV</span><span>#1A1420</span></div></div>
+        <div class="msw"><div class="chip" style="background:#ededed"></div><div class="label" style="color:#171717!important"><span>FG</span><span>#EDEDED</span></div></div>
+        <div class="msw"><div class="chip" style="background:#a09aa8"></div><div class="label"><span>MUTED</span><span>#A09AA8</span></div></div>
+        <div class="msw"><div class="chip" style="background:#2e2538"></div><div class="label"><span>BORDER</span><span>#2E2538</span></div></div>
+        <div class="msw"><div class="chip" style="background:#a78bfa"></div><div class="label"><span>ACCENT</span><span>#A78BFA</span></div></div>
+        <div class="msw"><div class="chip" style="background:#ff2d9b"></div><div class="label"><span>MAGENTA</span><span>#FF2D9B</span></div></div>
+        <div class="msw"><div class="chip" style="background:#22d3ee"></div><div class="label"><span>LEARN</span><span>#22D3EE</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 32px;">
+    <div class="card-index">NOTE</div>
+    <p style="margin: 0; color: var(--fg-muted); font-size: 14px;">Purple (<strong style="color: var(--accent); font-family: var(--font-mono); letter-spacing: 0.08em;">#7C3AED</strong>) leads; magenta is a secondary accent inherited from the portfolio; cyan <strong style="color: var(--learn); font-family: var(--font-mono); letter-spacing: 0.08em;">Learn</strong> is reserved for learning-state chrome (progress, basic-difficulty pill). Light-first: dark is optional.</p>
+  </div>
+</section>
+
+<!-- ============ TYPOGRAPHY ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">Section 03</p>
+  <h2 class="section-title">Typography</h2>
+
+  <div style="margin-top: 32px;">
+    <p class="type-display-giant">AA</p>
+    <div class="row" style="margin-top: 12px; color: var(--fg-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">
+      <span>Bebas Neue · 400</span>
+      <span>·</span>
+      <span>Uppercase · tracking 0.06em</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <div class="spec">
+      <span class="spec-label">Display XXL</span>
+      <span class="display" style="font-size: 96px; letter-spacing: 0.02em;">DJ RECALL</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Display XL / Section</span>
+      <span class="display" style="font-size: 56px; letter-spacing: 0.06em;">TRANSITIONS</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Display L / Card</span>
+      <span class="display" style="font-size: 32px; letter-spacing: 0.08em;">ECHO OUT</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Display M / Tag</span>
+      <span class="display" style="font-size: 22px; letter-spacing: 0.14em;">YOUR GEAR</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Body · 16</span>
+      <span style="font-size: 16px; max-width: 60ch;">Before the drop, pre-load your outgoing deck with a half-beat of echo tail. Cut the lows, ride the mid. Bring in the next track clean.</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Body · 14 muted</span>
+      <span style="font-size: 14px; color: var(--fg-muted); max-width: 60ch;">Description copy for technique cards. Kept brief — two to three sentences, refresher-level, never tutorial.</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Mono · 12 eyebrow</span>
+      <span class="mono" style="font-size: 12px; color: var(--fg-muted); letter-spacing: 0.2em; text-transform: uppercase;">04 · TUTORIAL FEED</span>
+    </div>
+    <div class="spec">
+      <span class="spec-label">Mono · 11 pill</span>
+      <span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--learn);">BASIC</span>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <h3 class="display" style="font-size: 18px; margin: 0 0 14px;">Stack</h3>
+    <table class="token-table">
+      <tr><th>Role</th><th>Family</th><th>Weight</th><th>Usage</th></tr>
+      <tr><td>Display</td><td class="val">Bebas Neue</td><td class="val">400</td><td class="val">All titles, buttons, brand</td></tr>
+      <tr><td>Body</td><td class="val">System sans stack</td><td class="val">400/500</td><td class="val">Copy, descriptions, nav</td></tr>
+      <tr><td>Mono</td><td class="val">JetBrains Mono</td><td class="val">400/500</td><td class="val">Eyebrows, pills, metadata</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SPACE / RADIUS / MOTION ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">Section 04</p>
+  <h2 class="section-title">Space · Radius · Motion</h2>
+
+  <div class="grid-2" style="margin-top: 28px; align-items: start;">
+    <div>
+      <h3 class="display" style="font-size: 18px; margin: 0 0 14px;">Spacing scale</h3>
+      <table class="token-table">
+        <tr><th>Token</th><th>Value</th><th class="preview">Preview</th></tr>
+        <tr><td>--space-1</td><td class="val">4</td><td class="space-preview"><span class="bar" style="width:4px"></span></td></tr>
+        <tr><td>--space-2</td><td class="val">8</td><td class="space-preview"><span class="bar" style="width:8px"></span></td></tr>
+        <tr><td>--space-3</td><td class="val">12</td><td class="space-preview"><span class="bar" style="width:12px"></span></td></tr>
+        <tr><td>--space-4</td><td class="val">16</td><td class="space-preview"><span class="bar" style="width:16px"></span></td></tr>
+        <tr><td>--space-5</td><td class="val">24</td><td class="space-preview"><span class="bar" style="width:24px"></span></td></tr>
+        <tr><td>--space-6</td><td class="val">32</td><td class="space-preview"><span class="bar" style="width:32px"></span></td></tr>
+        <tr><td>--space-7</td><td class="val">48</td><td class="space-preview"><span class="bar" style="width:48px"></span></td></tr>
+        <tr><td>--space-8</td><td class="val">64</td><td class="space-preview"><span class="bar" style="width:64px"></span></td></tr>
+        <tr><td>--space-9</td><td class="val">96</td><td class="space-preview"><span class="bar" style="width:96px"></span></td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h3 class="display" style="font-size: 18px; margin: 0 0 14px;">Radius</h3>
+      <div class="row" style="gap: 16px;">
+        <div style="text-align:center;">
+          <div style="width:72px;height:72px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);"></div>
+          <div class="mono" style="font-size:11px;color:var(--fg-muted);margin-top:8px;letter-spacing:.1em;">SM · 6</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:72px;height:72px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-md);"></div>
+          <div class="mono" style="font-size:11px;color:var(--fg-muted);margin-top:8px;letter-spacing:.1em;">MD · 10</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:72px;height:72px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-lg);"></div>
+          <div class="mono" style="font-size:11px;color:var(--fg-muted);margin-top:8px;letter-spacing:.1em;">LG · 14</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:72px;height:36px;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-pill);"></div>
+          <div class="mono" style="font-size:11px;color:var(--fg-muted);margin-top:8px;letter-spacing:.1em;">PILL</div>
+        </div>
+      </div>
+
+      <h3 class="display" style="font-size: 18px; margin: 32px 0 14px;">Motion</h3>
+      <table class="token-table">
+        <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        <tr><td>--dur-fast</td><td class="val">140ms</td><td class="val">hover color shifts</td></tr>
+        <tr><td>--dur-base</td><td class="val">220ms</td><td class="val">card lift, button</td></tr>
+        <tr><td>--dur-slow</td><td class="val">600ms</td><td class="val">scroll fade-in</td></tr>
+        <tr><td>--ease</td><td class="val">cubic-bezier(.4,0,.2,1)</td><td class="val">all</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPONENT ANATOMY ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">Section 05</p>
+  <h2 class="section-title">Component Anatomy</h2>
+  <p style="color: var(--fg-muted); max-width: 68ch; margin: 0 0 24px;">The technique card — the most-reused unit on the site. Full variant matrix in the <a href="components.html" style="color: var(--accent); border-bottom: 1px solid currentColor;">component library</a>.</p>
+
+  <div style="margin-top: 32px; padding: 80px 48px; background: var(--bg-subtle); border-radius: var(--radius-lg); display: flex; justify-content: center; position: relative;">
+    <div style="width: 340px; position: relative;">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-index">T · 04</div>
+            <h3 class="card-title">Echo Out</h3>
+          </div>
+          <span class="pill pill-intermediate pill-dot">Intermediate</span>
+        </div>
+        <p class="card-desc">Apply a 1/2 or 1/4 beat echo to the outgoing track. Cut the faders on the downbeat. Lets the phrase breathe while the new track enters.</p>
+        <div class="card-foot">
+          <span class="mono" style="font-size: 11px; color: var(--fg-muted); letter-spacing: 0.14em;">02:14</span>
+          <a href="#" class="card-link">Watch →</a>
+        </div>
+      </article>
+
+      <span class="anatomy-label" style="top: -12px; left: -140px;">01 · INDEX / MONO 11</span>
+      <span class="anatomy-label" style="top: 48px; left: -140px;">02 · TITLE / BEBAS 28</span>
+      <span class="anatomy-label" style="top: 16px; right: -170px;">03 · DIFFICULTY PILL</span>
+      <span class="anatomy-label" style="top: 110px; right: -170px;">04 · DESC / BODY 14 MUTED</span>
+      <span class="anatomy-label" style="bottom: -12px; left: -140px;">05 · META / MONO</span>
+      <span class="anatomy-label" style="bottom: -12px; right: -120px;">06 · LINK → ACCENT</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DO / DONT ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">Section 06</p>
+  <h2 class="section-title">Rules of Engagement</h2>
+
+  <div class="grid-2" style="margin-top: 28px;">
+    <div class="card" style="border-color: color-mix(in oklab, var(--learn) 30%, var(--border));">
+      <div class="mono" style="font-size: 11px; color: var(--learn); letter-spacing: 0.2em;">✓ DO</div>
+      <ul style="margin: 0; padding: 0 0 0 18px; color: var(--fg-muted); font-size: 14px; line-height: 1.7;">
+        <li>Use Bebas Neue for every title, button, brand lockup</li>
+        <li>Lead with light mode — dark mode is optional parity</li>
+        <li>Pair purple accent with magenta highlights</li>
+        <li>Use tonal shifts and borders for elevation</li>
+        <li>Keep card descriptions to 2–3 sentences</li>
+        <li>Underline section titles with accent · 8px offset</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color: color-mix(in oklab, var(--diff-advanced) 35%, var(--border));">
+      <div class="mono" style="font-size: 11px; color: var(--diff-advanced); letter-spacing: 0.2em;">✗ DON'T</div>
+      <ul style="margin: 0; padding: 0 0 0 18px; color: var(--fg-muted); font-size: 14px; line-height: 1.7;">
+        <li>Add drop shadows or nest cards inside cards</li>
+        <li>Use gradients, especially background gradients</li>
+        <li>Introduce new accent hues outside the token set</li>
+        <li>Mix icon styles — keep to monoline or text-only</li>
+        <li>Write tutorial-length copy on the hub</li>
+        <li>Use emoji — DJ Recall is text-and-type only</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="section shell" style="color: var(--fg-muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; display: flex; justify-content: space-between;">
+  <span>DJ Recall · Design System v1.0</span>
+  <a href="index.html">← Back to Hub</a>
+</footer>
+
+<script src="shared/common.js?v=1776702830669"></script>
+</body>
+</html>

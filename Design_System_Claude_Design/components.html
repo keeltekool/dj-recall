@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DJ Recall — Component Library</title>
+<link rel="stylesheet" href="shared/tokens.css?v=1776702830669" />
+<link rel="stylesheet" href="shared/components.css?v=1776702830669" />
+<style>
+  .cl-hero {
+    padding: 72px 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cl-hero-inner { max-width: var(--max-w); margin: 0 auto; }
+  .cl-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 112px);
+    letter-spacing: 0.04em;
+    line-height: 0.92;
+    margin: 8px 0 16px;
+  }
+
+  .case {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .case-head {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .case-head .title { color: var(--fg); }
+  .case-body {
+    padding: 40px 32px;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent 0 12px,
+        color-mix(in oklab, var(--fg) 3%, transparent) 12px 13px
+      );
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center;
+  }
+  .case-body.stack-v { flex-direction: column; align-items: stretch; }
+
+  .row-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 8px;
+  }
+  .variant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+  .variant {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+  .variant-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 12px;
+  }
+
+  /* Forced hover state visualizer */
+  .card.is-hover {
+    transform: translateY(-4px);
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  /* Color preview in section */
+  .section-header-variant {
+    padding: 24px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .section-header-variant:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">DJ RECALL<span class="brand-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="design-system.html">System</a>
+      <a href="mockup.html">Mockup</a>
+      <a href="components.html" style="color: var(--fg)">Components</a>
+      <a href="responsive.html">Responsive</a>
+    </nav>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span data-theme-icon>☀</span>
+    </button>
+  </div>
+</header>
+
+<section class="cl-hero fade-in">
+  <div class="cl-hero-inner">
+    <p class="section-eyebrow">03 · Component Library</p>
+    <h1>COMPONENTS</h1>
+    <p style="color: var(--fg-muted); margin: 0; max-width: 60ch;">Every reusable unit in DJ Recall — in default and variant states. Drop directly into the build; class names map 1:1 to <span class="mono">shared/components.css?v=1776702830669</span>.</p>
+  </div>
+</section>
+
+<!-- ============ BUTTONS ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">01 · Buttons</p>
+  <h2 class="section-title">Buttons</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.btn</span><span>3 variants · default + hover</span></div>
+    <div class="case-body">
+      <div class="variant-grid">
+        <div class="variant">
+          <p class="variant-title">Primary · default</p>
+          <button class="btn btn-primary">Watch Tutorial</button>
+        </div>
+        <div class="variant">
+          <p class="variant-title">Primary · hover</p>
+          <button class="btn btn-primary" style="background: var(--accent-hover); transform: translateY(-1px);">Watch Tutorial</button>
+        </div>
+        <div class="variant">
+          <p class="variant-title">Ghost · default</p>
+          <button class="btn btn-ghost">PDF Manual</button>
+        </div>
+        <div class="variant">
+          <p class="variant-title">Ghost · hover</p>
+          <button class="btn btn-ghost" style="border-color: var(--accent); color: var(--accent);">PDF Manual</button>
+        </div>
+        <div class="variant">
+          <p class="variant-title">Learn · default</p>
+          <button class="btn btn-learn">Start Drill</button>
+        </div>
+        <div class="variant">
+          <p class="variant-title">Learn · hover</p>
+          <button class="btn btn-learn" style="filter: brightness(1.1); transform: translateY(-1px);">Start Drill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILLS ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">02 · Pills</p>
+  <h2 class="section-title">Pill Badges</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.pill</span><span>Difficulty + category · 5 tones</span></div>
+    <div class="case-body" style="gap: 12px;">
+      <span class="pill pill-basic pill-dot">Basic</span>
+      <span class="pill pill-intermediate pill-dot">Intermediate</span>
+      <span class="pill pill-advanced pill-dot">Advanced</span>
+      <span class="pill">Neutral</span>
+      <span class="pill pill-solid">Featured</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNIQUE CARD ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">03 · Cards</p>
+  <h2 class="section-title">Technique Card</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.card</span><span>Default · hover · all difficulty tones</span></div>
+    <div class="case-body" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: stretch;">
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-index">STATE · DEFAULT</div><h3 class="card-title">Echo Out</h3></div>
+          <span class="pill pill-intermediate pill-dot">Intermediate</span>
+        </div>
+        <p class="card-desc">Apply a 1/2 or 1/4 beat echo to outgoing. Cut on the downbeat. Phrase breathes, next track enters clean.</p>
+        <div class="card-foot">
+          <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:14</span>
+          <a href="#" class="card-link">Watch →</a>
+        </div>
+      </article>
+
+      <article class="card is-hover">
+        <div class="card-head">
+          <div><div class="card-index">STATE · HOVER</div><h3 class="card-title">Echo Out</h3></div>
+          <span class="pill pill-intermediate pill-dot">Intermediate</span>
+        </div>
+        <p class="card-desc">Apply a 1/2 or 1/4 beat echo to outgoing. Cut on the downbeat. Phrase breathes, next track enters clean.</p>
+        <div class="card-foot">
+          <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:14</span>
+          <a href="#" class="card-link">Watch →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-index">TONE · BASIC</div><h3 class="card-title">Filter Fade</h3></div>
+          <span class="pill pill-basic pill-dot">Basic</span>
+        </div>
+        <p class="card-desc">Sweep a high-pass up on outgoing over 16 bars. Most-forgiving transition for off-key tracks.</p>
+        <div class="card-foot">
+          <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">03:05</span>
+          <a href="#" class="card-link">Watch →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-index">TONE · ADV</div><h3 class="card-title">Drop Swap</h3></div>
+          <span class="pill pill-advanced pill-dot">Advanced</span>
+        </div>
+        <p class="card-desc">Hard cut on downbeat of a drop. All-or-nothing. Both tracks need a clear impact hit.</p>
+        <div class="card-foot">
+          <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:40</span>
+          <a href="#" class="card-link">Watch →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ GEAR CARD ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">04 · Cards</p>
+  <h2 class="section-title">Gear Card</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.card (gear variant)</span><span>Image + spec list + CTAs</span></div>
+    <div class="case-body">
+      <article class="card" style="max-width: 520px; gap: 16px;">
+        <div class="placeholder" style="aspect-ratio: 16/9;">Product shot · Denon DJ SC Live 4</div>
+        <div class="card-head">
+          <div>
+            <div class="card-index">GEAR · 01</div>
+            <h3 class="card-title">SC Live 4</h3>
+          </div>
+          <span class="pill pill-dot" style="color: var(--learn); border-color: color-mix(in oklab, var(--learn) 45%, transparent);">Standalone</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: 13px;">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:6px 0;"><span class="mono" style="font-size:10px;color:var(--fg-muted);letter-spacing:.14em;">DISPLAY</span><span>7" HD</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:6px 0;"><span class="mono" style="font-size:10px;color:var(--fg-muted);letter-spacing:.14em;">CHANNELS</span><span>4 DECKS</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:6px 0;"><span class="mono" style="font-size:10px;color:var(--fg-muted);letter-spacing:.14em;">SPEAKERS</span><span>BUILT-IN</span></div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:6px 0;"><span class="mono" style="font-size:10px;color:var(--fg-muted);letter-spacing:.14em;">OS</span><span>ENGINE DJ</span></div>
+        </div>
+        <div class="card-foot" style="gap: 8px;">
+          <a class="btn btn-primary" href="#" style="padding: 8px 14px; font-size: 12px;">Product</a>
+          <a class="btn btn-ghost" href="#" style="padding: 8px 14px; font-size: 12px;">Manual</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IFRAME CONTAINER ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">05 · Layout</p>
+  <h2 class="section-title">Iframe Container</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.iframe-frame</span><span>600h · full-width · rounded lg</span></div>
+    <div class="case-body" style="padding: 32px;">
+      <div class="iframe-frame" style="width:100%; height: 380px;">
+        <span class="iframe-label">IFRAME · FEEDBOARD PRO</span>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+          background:
+            radial-gradient(circle at 30% 20%, color-mix(in oklab, var(--accent) 8%, transparent) 0, transparent 40%),
+            radial-gradient(circle at 70% 80%, color-mix(in oklab, var(--learn) 10%, transparent) 0, transparent 45%),
+            var(--bg);">
+          <span class="mono" style="font-size:11px;letter-spacing:.2em;color:var(--fg-muted);text-transform:uppercase;">Live feed · 640 × 600</span>
+          <span style="width:56px;height:56px;border:1.5px solid var(--accent);color:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;">▶</span>
+          <span class="mono" style="font-size:11px;color:var(--fg-muted);">https://feedboard.pro/embed/dj-recall</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION HEADER ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">06 · Navigation</p>
+  <h2 class="section-title">Section Headers</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.section-title + .section-eyebrow</span><span>Underline-offset 8 · accent rule</span></div>
+    <div class="case-body stack-v" style="padding: 32px;">
+      <div class="section-header-variant">
+        <p class="section-eyebrow">02 · Core reference</p>
+        <h2 class="section-title">Transitions</h2>
+      </div>
+      <div class="section-header-variant">
+        <p class="section-eyebrow">03 · Your rig</p>
+        <h2 class="section-title">Your Gear</h2>
+      </div>
+      <div class="section-header-variant">
+        <p class="section-eyebrow">04 · Tutorial feed</p>
+        <h2 class="section-title">Latest DJ Tutorials</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPBAR ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">07 · Chrome</p>
+  <h2 class="section-title">Top Bar</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.topbar</span><span>Sticky · blurred · 60px</span></div>
+    <div class="case-body" style="padding: 0;">
+      <div style="width:100%; background: var(--bg); position: relative;">
+        <div style="border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;">
+          <span class="brand">DJ RECALL<span class="brand-dot">.</span></span>
+          <nav class="nav-links" style="display: flex;">
+            <a href="#">Techniques</a>
+            <a href="#" style="color: var(--accent);">Gear</a>
+            <a href="#">Feed</a>
+            <a href="#">Resources</a>
+          </nav>
+          <span class="theme-toggle">☾</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCE LIST ROW ============ -->
+<section class="section shell fade-in">
+  <p class="section-eyebrow">08 · Lists</p>
+  <h2 class="section-title">Resource Row</h2>
+
+  <div class="case">
+    <div class="case-head"><span class="title">.res-list li</span><span>Default + hover · inset shift</span></div>
+    <div class="case-body stack-v" style="padding: 0;">
+      <ul style="list-style:none;padding:0;margin:0;width:100%;">
+        <li style="display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-family:var(--font-display);font-size:22px;letter-spacing:.08em;text-transform:uppercase;">Crossfader</div>
+            <div class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px;">State · default</div>
+          </div>
+          <span class="mono" style="color:var(--fg-muted);">→</span>
+        </li>
+        <li style="display:flex;justify-content:space-between;align-items:center;padding:18px 40px;border-bottom:1px solid var(--border);background:var(--bg-subtle);">
+          <div>
+            <div style="font-family:var(--font-display);font-size:22px;letter-spacing:.08em;text-transform:uppercase;">Rane DJ Tips</div>
+            <div class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px;">State · hover</div>
+          </div>
+          <span class="mono" style="color:var(--accent);transform:translateX(4px);display:inline-block;">→</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="section shell" style="color: var(--fg-muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; display: flex; justify-content: space-between;">
+  <span>DJ Recall · Component Library v1.0</span>
+  <a href="index.html">← Back to Hub</a>
+</footer>
+
+<script src="shared/common.js?v=1776702830669"></script>
+</body>
+</html>

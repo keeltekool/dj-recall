@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DJ Recall — Full Mockup</title>
+<link rel="stylesheet" href="shared/tokens.css?v=1776702830669" />
+<link rel="stylesheet" href="shared/components.css?v=1776702830669" />
+<style>
+  /* Hero */
+  .hero {
+    padding: 96px 24px 64px;
+  }
+  .hero-inner { max-width: var(--max-w); margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 20px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 14vw, 180px);
+    letter-spacing: 0.02em;
+    line-height: 0.88;
+    margin: 0;
+  }
+  .hero h1 .tag { color: var(--accent-2); }
+  .hero p.sub {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3vw, 32px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 28px 0 0;
+  }
+  .hero-meta {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+  }
+  .hero-meta > div {
+    padding: 4px 16px;
+    border-left: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .hero-meta > div:first-child { border-left: 0; padding-left: 0; }
+  .hero-meta strong {
+    display: block;
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+  @media (max-width: 600px) {
+    .hero-meta { grid-template-columns: 1fr; gap: 12px; border: 0; }
+    .hero-meta > div { border-left: 0; padding: 8px 0; border-top: 1px solid var(--border); }
+    .hero-meta > div:first-child { border-top: 0; }
+  }
+
+  /* Gear */
+  .gear {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  @media (min-width: 820px) {
+    .gear { grid-template-columns: 1.1fr 1fr; gap: 40px; }
+  }
+  .gear-image {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+  }
+  .gear-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 64px);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+  }
+  .gear-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 20px;
+  }
+  .gear-specs {
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .gear-specs > div {
+    display: flex; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .gear-specs .spec-k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .gear-specs .spec-v { color: var(--fg); }
+  .gear-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Resources */
+  .res-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  .res-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+    transition: padding var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
+  }
+  .res-list li:hover {
+    padding-left: 16px;
+    padding-right: 16px;
+    background: var(--bg-subtle);
+  }
+  .res-list li:hover .res-arrow { color: var(--accent); transform: translateX(4px); }
+  .res-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .res-kind {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-top: 2px;
+  }
+  .res-arrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--fg-muted);
+    transition: all var(--dur-base) var(--ease);
+  }
+
+  /* Tutorial feed placeholder */
+  .feed-inner {
+    inset: 0; position: absolute;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px;
+    background:
+      radial-gradient(circle at 30% 20%, color-mix(in oklab, var(--accent) 8%, transparent) 0, transparent 40%),
+      radial-gradient(circle at 70% 80%, color-mix(in oklab, var(--learn) 10%, transparent) 0, transparent 45%),
+      var(--bg);
+  }
+  .feed-inner .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .feed-inner .play {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .feed-inner .url {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+  }
+  .site-footer-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .site-footer .brand { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.14em; color: var(--fg); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">DJ RECALL<span class="brand-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="#techniques">Techniques</a>
+      <a href="#gear">Gear</a>
+      <a href="#feed">Feed</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span data-theme-icon>☀</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero fade-in">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">// Personal practice hub · Rusty but recoverable</p>
+    <h1>DJ<br />RECALL<span class="tag">.</span></h1>
+    <p class="sub">Refresh your transitions. <span style="color: var(--accent-2);">Get gig-ready.</span></p>
+
+    <div class="hero-meta">
+      <div>Techniques<strong>09 CARDS</strong></div>
+      <div>Gear<strong>SC LIVE 4</strong></div>
+      <div>Feed<strong>LIVE ↻</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECHNIQUES ============ -->
+<section id="techniques" class="section shell fade-in">
+  <p class="section-eyebrow">02 · Core reference</p>
+  <h2 class="section-title">Transitions</h2>
+  <p style="color: var(--fg-muted); max-width: 65ch; margin: 0 0 32px;">Nine refresher cards. Not a tutorial — a jog of the muscle memory. Each links out to a proper video walkthrough.</p>
+
+  <div class="grid-3">
+    <!-- 01 Beatmatching -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 01</div><h3 class="card-title">Beatmatching</h3></div>
+        <span class="pill pill-basic pill-dot">Basic</span>
+      </div>
+      <p class="card-desc">Sync tempo by ear before the sync button. Nudge the platter to pull slow decks forward; ride the pitch fader to keep them locked.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">03:42</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 02 EQ Swap -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 02</div><h3 class="card-title">EQ Swap</h3></div>
+        <span class="pill pill-basic pill-dot">Basic</span>
+      </div>
+      <p class="card-desc">Cut the lows on the outgoing deck, bring them up on the incoming. Trade mids last. Keeps the dance floor full through the switch.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:58</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 03 Echo Out -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 03</div><h3 class="card-title">Echo Out</h3></div>
+        <span class="pill pill-intermediate pill-dot">Intermediate</span>
+      </div>
+      <p class="card-desc">Apply a 1/2 or 1/4 beat echo to the outgoing track. Kill the faders on the downbeat and let the tail ride into the next drop.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:14</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 04 Bassline Swap -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 04</div><h3 class="card-title">Bassline Swap</h3></div>
+        <span class="pill pill-intermediate pill-dot">Intermediate</span>
+      </div>
+      <p class="card-desc">Hold a long blend where only the incoming bassline is audible. Works best when keys and groove align — test with headphones first.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">04:10</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 05 Loop Roll -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 05</div><h3 class="card-title">Loop Roll</h3></div>
+        <span class="pill pill-intermediate pill-dot">Intermediate</span>
+      </div>
+      <p class="card-desc">Trigger a momentary 1/8 or 1/16 loop on the outgoing deck to extend a phrase. Release clean on the downbeat of the new track.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">01:50</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 06 Filter Fade -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 06</div><h3 class="card-title">Filter Fade</h3></div>
+        <span class="pill pill-basic pill-dot">Basic</span>
+      </div>
+      <p class="card-desc">Sweep a high-pass up on outgoing over 16 bars while fading in the new track. Most-forgiving transition for off-key tracks.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">03:05</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 07 Drop Swap -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 07</div><h3 class="card-title">Drop Swap</h3></div>
+        <span class="pill pill-advanced pill-dot">Advanced</span>
+      </div>
+      <p class="card-desc">Hard cut on the downbeat of a drop. All-or-nothing — commit fully, leave no mud. Best when both tracks have a clear impact hit.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:40</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 08 Harmonic Blend -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 08</div><h3 class="card-title">Harmonic Blend</h3></div>
+        <span class="pill pill-advanced pill-dot">Advanced</span>
+      </div>
+      <p class="card-desc">Long 32-bar blend across compatible keys. Use Camelot wheel to plan. Layer the melodic elements — pull the originals one at a time.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">05:22</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+
+    <!-- 09 Reverb Tail -->
+    <article class="card">
+      <div class="card-head">
+        <div><div class="card-index">T · 09</div><h3 class="card-title">Reverb Tail</h3></div>
+        <span class="pill pill-advanced pill-dot">Advanced</span>
+      </div>
+      <p class="card-desc">Wet the outgoing with a long-tail reverb as you pull the fader. Gives a breath moment before the next drop hits. Don't overuse.</p>
+      <div class="card-foot">
+        <span class="mono" style="font-size:11px;color:var(--fg-muted);letter-spacing:.14em;">02:48</span>
+        <a href="#" class="card-link">Watch →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GEAR ============ -->
+<section id="gear" class="section shell fade-in">
+  <p class="section-eyebrow">03 · Your rig</p>
+  <h2 class="section-title">Your Gear</h2>
+
+  <div class="gear">
+    <div class="placeholder gear-image">Product shot · Denon DJ SC Live 4</div>
+
+    <div>
+      <h3 class="gear-title">SC Live 4</h3>
+      <p class="gear-sub">4-Channel Standalone · Engine OS</p>
+
+      <div class="gear-specs">
+        <div><span class="spec-k">Display</span><span class="spec-v">7" HD Touchscreen</span></div>
+        <div><span class="spec-k">Channels</span><span class="spec-v">4 Decks · 2 Layers</span></div>
+        <div><span class="spec-k">Speakers</span><span class="spec-v">Built-in Full-Range</span></div>
+        <div><span class="spec-k">OS</span><span class="spec-v">Engine DJ · Standalone</span></div>
+        <div><span class="spec-k">Streaming</span><span class="spec-v">Wi-Fi · Direct</span></div>
+      </div>
+
+      <div class="gear-ctas">
+        <a class="btn btn-primary" href="#">Product Page</a>
+        <a class="btn btn-ghost" href="#">PDF Manual</a>
+        <a class="btn btn-ghost" href="#">Tutorials</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEED ============ -->
+<section id="feed" class="section shell fade-in">
+  <p class="section-eyebrow">04 · Tutorial feed</p>
+  <h2 class="section-title">Latest DJ Tutorials</h2>
+  <p style="color: var(--fg-muted); max-width: 60ch; margin: 0 0 24px;">Filtered YouTube feed via FeedBoard Pro — techniques, gear, sets. Refreshes daily.</p>
+
+  <div class="iframe-frame">
+    <span class="iframe-label">IFRAME · FEEDBOARD PRO</span>
+    <div class="feed-inner">
+      <span class="label">Live feed · 640 × 600</span>
+      <span class="play">▶</span>
+      <span class="url">https://feedboard.pro/embed/dj-recall</span>
+    </div>
+  </div>
+
+  <p style="font-size: 13px; color: var(--fg-muted); margin: 12px 0 0;">
+    Can't see the feed?
+    <a href="#" style="color: var(--accent); border-bottom: 1px solid currentColor;">Open in a new tab</a>.
+  </p>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section id="resources" class="section shell fade-in">
+  <p class="section-eyebrow">05 · Curated</p>
+  <h2 class="section-title">Resources</h2>
+
+  <ul class="res-list" style="margin-top: 28px;">
+    <li>
+      <div>
+        <div class="res-name">Crossfader</div>
+        <div class="res-kind">YouTube · Technique theory</div>
+      </div>
+      <span class="res-arrow">→</span>
+    </li>
+    <li>
+      <div>
+        <div class="res-name">Rane DJ Tips</div>
+        <div class="res-kind">YouTube · Short-form drills</div>
+      </div>
+      <span class="res-arrow">→</span>
+    </li>
+    <li>
+      <div>
+        <div class="res-name">Digital DJ Tips</div>
+        <div class="res-kind">Blog + Video · Beginner→Pro</div>
+      </div>
+      <span class="res-arrow">→</span>
+    </li>
+    <li>
+      <div>
+        <div class="res-name">DJ Tech Tools</div>
+        <div class="res-kind">YouTube · Gear + workflow</div>
+      </div>
+      <span class="res-arrow">→</span>
+    </li>
+    <li>
+      <div>
+        <div class="res-name">Denon DJ · Official</div>
+        <div class="res-kind">YouTube · SC Live 4 tutorials</div>
+      </div>
+      <span class="res-arrow">→</span>
+    </li>
+    <li>
+      <div>
+        <div class="res-name">My DJ Portfolio</div>
+        <div class="res-kind">Web · Sibling site</div>
+      </div>
+      <span class="res-arrow">→</span>
+    </li>
+  </ul>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span class="brand">DJ RECALL<span style="color: var(--accent);">.</span></span>
+    <span>Personal practice hub · Built for refresh, not release</span>
+  </div>
+</footer>
+
+<script src="shared/common.js?v=1776702830669"></script>
+</body>
+</html>

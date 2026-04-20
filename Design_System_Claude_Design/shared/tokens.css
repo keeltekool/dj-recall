@@ -1,0 +1,166 @@
+/* ============================================================
+   DJ RECALL — Design Tokens
+   Harmonized with the DJ portfolio site. Dark-first.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------- Color (Light · default — warm cream, portfolio parity) ---------- */
+  --bg:            #f7ebdd;     /* warm cream/peach wash */
+  --bg-elev:       #fdf5ea;     /* card, slightly lifted */
+  --bg-subtle:     #ecdcc8;     /* hover / tonal shift */
+  --fg:            #171717;
+  --fg-muted:      #6b5a4a;     /* warm muted taupe */
+  --border:        #e0cdb4;
+  --border-strong: #c8b096;
+
+  /* Primary accent — magenta/pink (underlines + value highlights) */
+  --accent:        #e91e8c;
+  --accent-hover:  #c91776;
+  --accent-fg:     #ffffff;
+
+  /* Secondary — deep purple for hover / chrome */
+  --accent-2:      #7c3aed;
+  --accent-2-hover:#6d28d9;
+
+  /* Learn — purple, harmonized (no more cyan) */
+  --learn:         #7c3aed;
+  --learn-soft:    rgba(124, 58, 237, 0.14);
+
+  /* Difficulty — magenta/purple family */
+  --diff-basic:        #7c3aed;
+  --diff-intermediate: #e91e8c;
+  --diff-advanced:     #9a1668;
+
+  --focus-ring: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+.dark, [data-theme="dark"] {
+  --bg:            #1a0f26;
+  --bg-elev:       #241833;
+  --bg-subtle:     #2e1f42;
+  --fg:            #ededed;
+  --fg-muted:      #a09aa8;
+  --border:        #3d2a52;
+  --border-strong: #503768;
+
+  --accent:        #ff2d9b;
+  --accent-hover:  #ff4fab;
+  --accent-fg:     #1a0f26;
+
+  --accent-2:      #a78bfa;
+  --accent-2-hover:#8b5cf6;
+
+  --learn:         #a78bfa;
+  --learn-soft:    rgba(167, 139, 250, 0.14);
+
+  --diff-basic:        #a78bfa;
+  --diff-intermediate: #ff2d9b;
+  --diff-advanced:     #ff7fc4;
+}
+
+/* ---------- Type ---------- */
+:root {
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-body:    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                  Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-base: 16px;
+  --fs-md:   18px;
+  --fs-lg:   22px;
+  --fs-xl:   28px;
+  --fs-2xl:  40px;
+  --fs-3xl:  64px;
+  --fs-4xl:  96px;
+
+  --leading-tight: 1.05;
+  --leading-snug:  1.25;
+  --leading-body:  1.55;
+}
+
+/* ---------- Space / Radius / Motion ---------- */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:   140ms;
+  --dur-base:   220ms;
+  --dur-slow:   600ms;
+
+  --max-w: 64rem; /* tailwind max-w-5xl parity */
+}
+
+/* ---------- Base reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Shared display type ---------- */
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: var(--leading-tight);
+  font-weight: 400;
+}
+.tracked { letter-spacing: 0.14em; text-transform: uppercase; }
+.mono    { font-family: var(--font-mono); }
+
+/* ---------- Section shell (portfolio parity) ---------- */
+.shell {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+@media (min-width: 768px) {
+  .shell { padding: 48px 32px; }
+}
+.section + .section { border-top: 1px solid var(--border); }
+.section-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: var(--fs-2xl);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+  margin: 0 0 8px;
+}
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0 0 18px;
+}

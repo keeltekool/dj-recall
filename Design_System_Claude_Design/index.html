@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DJ Recall — Design Package</title>
+<link rel="stylesheet" href="shared/tokens.css?v=1776702830669" />
+<link rel="stylesheet" href="shared/components.css?v=1776702830669" />
+<style>
+  .hero {
+    padding: 96px 24px 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: var(--max-w); margin: 0 auto; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 12vw, 160px);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    margin: 0;
+  }
+  .hero h1 .tag { color: var(--accent-2); }
+  .hero p {
+    color: var(--fg-muted);
+    max-width: 60ch;
+    margin: 24px 0 0;
+    font-size: 18px;
+  }
+  .meta-grid {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .meta-grid > div { padding: 12px 16px; border-left: 1px solid var(--border); }
+  .meta-grid > div:first-child { border-left: 0; }
+  .meta-grid strong { display: block; color: var(--fg); font-family: var(--font-display); font-size: 20px; letter-spacing: 0.1em; margin-top: 4px; font-weight: 400; }
+  @media (max-width: 720px) {
+    .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .meta-grid > div:nth-child(3) { border-left: 0; }
+    .meta-grid > div:nth-child(n+3) { border-top: 1px solid var(--border); }
+  }
+
+  .deliverables {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+  .del-card {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    background: var(--bg-elev);
+    transition: all var(--dur-base) var(--ease);
+    position: relative;
+  }
+  .del-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--bg-subtle);
+  }
+  .del-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--fg-muted);
+  }
+  .del-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 8px 0 12px;
+    line-height: 1;
+  }
+  .del-desc {
+    color: var(--fg-muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+  .del-arrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .del-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .del-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .footer a:hover { color: var(--accent); }
+
+  .download-cta {
+    margin-top: 32px;
+    padding: 20px 24px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .download-cta p { margin: 0; color: var(--fg-muted); font-size: 14px; }
+  .download-cta strong { color: var(--fg); font-family: var(--font-display); letter-spacing: 0.1em; font-weight: 400; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">DJ RECALL<span class="brand-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="design-system.html">System</a>
+      <a href="mockup.html">Mockup</a>
+      <a href="components.html">Components</a>
+      <a href="responsive.html">Responsive</a>
+    </nav>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span data-theme-icon>☀</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero fade-in">
+  <div class="hero-inner">
+    <p class="section-eyebrow">Design Package · v1.0 · April 2026</p>
+    <h1>DJ<br />RECALL<span class="tag">.</span></h1>
+    <p>Design system and mockup package for a personal DJ self-learning hub. Sibling of the DJ portfolio site — shared Bebas Neue typography and spatial rhythm. Light-first, purple + magenta accents, easy on the eyes.</p>
+  </div>
+</section>
+
+<div class="meta-grid">
+  <div>Type<strong>BEBAS / SYS</strong></div>
+  <div>Accent<strong>#7C3AED</strong></div>
+  <div>Magenta<strong>#E91E8C</strong></div>
+  <div>Theme<strong>LIGHT FIRST</strong></div>
+</div>
+
+<section class="deliverables">
+  <p class="section-eyebrow">Contents</p>
+  <h2 class="section-title" style="font-size: 56px; margin-bottom: 32px;">Deliverables</h2>
+
+  <div class="del-grid">
+    <a class="del-card fade-in" href="design-system.html">
+      <div class="del-num">01 / SYSTEM</div>
+      <div class="del-title">Design System</div>
+      <p class="del-desc">Full token documentation — color palette (light + dark), typography scale, spacing, radii, motion, and component anatomy with specs.</p>
+      <div class="del-arrow">Open →</div>
+    </a>
+
+    <a class="del-card fade-in" href="mockup.html">
+      <div class="del-num">02 / MOCKUP</div>
+      <div class="del-title">Full Page Mockup</div>
+      <p class="del-desc">All five sections of the DJ Recall hub — Hero, Techniques, Gear, Tutorial Feed, Resources. Dark mode by default; toggle to light.</p>
+      <div class="del-arrow">Open →</div>
+    </a>
+
+    <a class="del-card fade-in" href="components.html">
+      <div class="del-num">03 / LIBRARY</div>
+      <div class="del-title">Component Library</div>
+      <p class="del-desc">Technique card, gear card, iframe container, pill badges, buttons, section headers — every state and variant in one place.</p>
+      <div class="del-arrow">Open →</div>
+    </a>
+
+    <a class="del-card fade-in" href="responsive.html">
+      <div class="del-num">04 / RESPONSIVE</div>
+      <div class="del-title">Mobile + Desktop</div>
+      <p class="del-desc">Side-by-side responsive previews — mobile (375px) and desktop (1200px), dark and light variants of the hub.</p>
+      <div class="del-arrow">Open →</div>
+    </a>
+  </div>
+
+  <div class="download-cta fade-in">
+    <div>
+      <strong>Ready for build</strong>
+      <p>Tokens live in <span class="mono">shared/tokens.css?v=1776702830669</span> · components in <span class="mono">shared/components.css?v=1776702830669</span>. Drop into Tailwind v4 <span class="mono">@theme</span> or Next.js globals.</p>
+    </div>
+    <a class="btn btn-primary" href="design-system.html">Open System</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>DJ Recall · Design Package</span>
+  <span>Sibling of dj-portfolio · Harmonized tokens</span>
+</footer>
+
+<script src="shared/common.js?v=1776702830669"></script>
+</body>
+</html>
